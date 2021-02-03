@@ -1,12 +1,12 @@
 # Relevant domain knowledge
 
-# MQTT
+## MQTT
 MQTT is a publish subscribe message protocol. The  [specification](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.pdf) is managed by the OASIS MQTT Technical Committee and exists in a few different versions. The current generation version is 5.0, but 3.1.1 is still widely in use. A specification called MQTT-SN v1.2 also exists, which is aimed at sensor and other devices in non-TCP/IP networks. 
 
-## Broker
+### Broker
 A broker is one of the two central components of MQTT, called a "Server" by the specification. A broker provides an API for tasks such as subscribing to topics and sending messages. The main goal of the broker is to distribute the messages it receives to the correct clients.
 
-## Client
+### Client
 The other central component of MQTT is the client. Clients can act both as "publishers" and "subscribers". A client can ask a broker for a subscription to a topic and will then be subscribed to that topic.
 
 ## Differetiated services
