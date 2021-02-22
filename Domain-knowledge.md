@@ -11,3 +11,5 @@ The other central component of MQTT is the client. Clients can act both as "publ
 
 ## Differetiated services
 Differentiated services, or DiffServ for short, is a method of classifying network traffic. It is a part of the Internet Protocol and makes use of the DS header field. The DS header field is the first 6 bits of the former TOS octet encoding the value DSCP(Differentiated services codepoint).Routers will upon receiving a packet containing the DiffServ marking decide the packer-forwarding behaviour based on the class. See [Wikipedia](https://en.wikipedia.org/wiki/Differentiated_services).
+
+We are following the NATO standard STANAG 4711 Interoperability Point Quality of Service (IP QoS) which specifies how we should label our outgoing traffic. 
