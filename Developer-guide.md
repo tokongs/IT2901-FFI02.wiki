@@ -1,5 +1,14 @@
 # Developer guide
 
+## Broker
+
+The broker is a modified version of [HiveMQ Community Edition](https://github.com/hivemq/hivemq-community-edition) so most of it's documentation could be relevant. 
+
+### Configuration
+
+HiveMQ Community Edition contains a module called ```com.hivemq.configuration``` which is responsible for loading configuration data at startup. In it's subpackage, ```entity```, the XML element types are defined. The priority element is defined in ```TopicPriorityEntity```. The class ```ConfigFileReader``` reads an XML file and the maps the XML entities to the right configurator. The class ```TopicPriorityConfigurator``` is responsible is responsible for converting the XML entities into usable configuration state and setup an instance of the ```TopicPriorityConfigurationService``` interface. This interface only has one concrete implementation, ```TopicPriorityConfigurationServiceImpl```. This service is used for interacting with the configuration, it can provide a list of all TopicPriority instances configured with the function ```getPriorities()```
+
+
 ## Client
 
 Our MQTT Client library is a modified version of [HiveMQ MQTT Client](https://github.com/hivemq/hivemq-mqtt-client). It has all of the original functionality with some additions. We have among other things changed the ClientBuilder interface to allow for setting topic priories. New java files can be found in the package **com.hivemq.client.extensions**.
