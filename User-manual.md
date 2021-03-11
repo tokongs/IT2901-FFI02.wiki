@@ -2,6 +2,8 @@
 
 ## Broker
 
+The broker is a modified version of [HiveMQ Community Edition](https://github.com/hivemq/hivemq-community-edition).
+
 ### Topic priorities
 
 When starting the broker it'll load a config file called config.xml from the HIVEMQ_HOME directory. HIVEMQ_HOME is an environment variable specifying where the broker should load config files from. The priorities are specified as an XML object, ```priorities``` bellow the root object ```<hivemq>```. Bellow is an example configuration file.
@@ -28,7 +30,9 @@ When starting the broker it'll load a config file called config.xml from the HIV
 </hivemq>
 ```
 
-```<filter>``` is a standard MQTT topic filter and can contain wildcards(#, +). The inner ```<priority>``` element is the priority as a number where a higher number means a higher priority. ```<priority-class>``` can take on one of the following values, ```["FLASH", "IMMEDIATE", "PRIORITY", "ROUTINE"]```. 
+```<filter>``` is a standard MQTT topic filter and can contain wildcards(#, +). The inner ```<priority>``` element is the priority as a number where a higher number means a higher priority. ```<priority-class>``` can take on one of the following values, ```["FLASH", "IMMEDIATE", "PRIORITY", "ROUTINE"]```. Messages in priority class Flash have a higher priority than immediate, immediate has a higher priority than the class "priority" and "priority" has a higher priority than routine. This means that a message in class routine and with a priority value of 100 has a lower priority than a message in class immediate and with a priority value of 50.
+
+Refer to the [HiveMQ Community Edition documentation](https://github.com/hivemq/hivemq-community-edition/wiki/Configuration) to see more configuration options related to MQTT and operation of the broker. 
 
 ## Client library
 
