@@ -1,8 +1,18 @@
 # User manual
 
 ## Broker
-
 The broker is a modified version of [HiveMQ Community Edition](https://github.com/hivemq/hivemq-community-edition).
+
+There are two primary ways of running the broker, either cloning the git repo and running the code directly or running as a docker container. The docker image is available at DockerHub with the name  tokongs/ffi02-broker. To run simple use the command bellow. 
+```
+docker run -p 1883:1883 tokongs/ffi02-broker
+```
+
+This spins up the broker and maps ports to the corresponding ports on the host machine. To run with a custom configuration you'll have to mount a file at /opt/hivemq/conf/config.xml. An example of this can be seen in the command bellow. 
+```
+docker run -p 1883:1883 -v "$(pwd)"/config.xml:/opt/hivemq/conf/config.xml tokongs/ffi02-broker
+```
+This assumes there is a file called config.xml in the current working directory. 
 
 ### Topic priorities
 
