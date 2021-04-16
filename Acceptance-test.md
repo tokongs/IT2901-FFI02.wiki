@@ -2,7 +2,7 @@ This page describes how to perform the acceptance tests. The bellow table contai
 The first step is obviously to start the broker and make it available to the machine/user running the tests, either locally or remotely. We use Wireshark to inspect the IP packets and MQTT messages to make sure the right messages are send and that the header fields contain the right values. 
 
 Start the broker with ```docker run tokongs/ffi02-broker -p 8000:8000``` if running locally.
-All the commmands bellow should be prepended with ```docker run --network="host" tokongs/ffi02-test-app``` if using docker for running the client. 
+All the commmands bellow should be prepended with ```docker run --network="host" tokongs/ffi02-test-app``` if using docker for running the client. The tests with two commands(separated with ,) should be executed in two different sessions(terminal windows). 
 
 
 | Requirement                                            | Test                                                                                            | Command                                               |
