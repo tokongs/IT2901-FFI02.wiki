@@ -1,8 +1,8 @@
 This page describes how to perform the acceptance tests. The bellow table contains the requirements and what to do to test the behavior.
 The first step is obviously to start the broker and make it available to the machine/user running the tests, either locally or remotely. We use Wireshark to inspect the IP packets and MQTT messages to make sure the right messages are send and that the header fields contain the right values. 
 
-Start the broker with ```docker run tokongs/ffi02-broker -p 1883:1883``` if running locally.
-All the commmands bellow should be prepended with ```docker run --network="host" tokongs/ffi02-test-app``` if using docker for running the client. The tests with two commands(separated with ,) should be executed in two different sessions(terminal windows). 
+Start the broker with ```docker run -p 1883:1883 -v path-to-config-file:/opt/hivemq/conf/config.xml tokongs/ffi02-broker``` if running locally.
+All the commands bellow should be prepended with ```docker run --network="host" tokongs/ffi02-test-app``` if using docker for running the client. The tests with two commands(separated with ,) should be executed in two different sessions(terminal windows). 
 
 For testing a standard MQTT client we are using [MQTT CLI](https://hivemq.github.io/mqtt-cli/docs/installation/packages.html). Which has a command for checking what features are working on an mqtt broker.
 
