@@ -4,7 +4,7 @@ The first step is obviously to start the broker and make it available to the mac
 Start the broker with ```docker run tokongs/ffi02-broker -p 1883:1883``` if running locally.
 All the commmands bellow should be prepended with ```docker run --network="host" tokongs/ffi02-test-app``` if using docker for running the client. The tests with two commands(separated with ,) should be executed in two different sessions(terminal windows). 
 
-For testing a standard MQTT client we are using [MQTT CLI](https://hivemq.github.io/mqtt-cli/docs/installation/packages.html).
+For testing a standard MQTT client we are using [MQTT CLI](https://hivemq.github.io/mqtt-cli/docs/installation/packages.html). Which has a command for checking what features are working on an mqtt broker.
 
 
 | Requirement                                            | Test                                                                                            | Command                                               |
