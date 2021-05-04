@@ -1,9 +1,9 @@
 # FFI02 - MQTT with topic prioritization
 
 ## User manual
-The user maual can be found [[here | User manual]].	
+The user manual can be found [[here | User manual]].	
 
-## Domain Knowledge
+## Domain knowledge
 The domain knowledge is located [[here | Domain knowledge]].
 
 ## Developer guide
