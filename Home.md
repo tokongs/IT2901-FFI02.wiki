@@ -1,5 +1,8 @@
 # FFI02 - MQTT with topic prioritization
 
+## Acceptance testing
+Acceptance testing of the project is described [[here | Acceptance testing]].	
+
 ## User manual
 The user manual can be found [[here | User manual]].	
 
