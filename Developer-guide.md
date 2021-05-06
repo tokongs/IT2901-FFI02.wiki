@@ -8,6 +8,14 @@ The broker is a modified version of [HiveMQ Community Edition](https://github.co
 
 HiveMQ Community Edition contains a module called ```com.hivemq.configuration``` which is responsible for loading configuration data at startup. In it's subpackage, ```entity```, the XML element types are defined. The priority element is defined in ```TopicPriorityEntity```. The class ```ConfigFileReader``` reads an XML file and the maps the XML entities to the right configurator. The class ```TopicPriorityConfigurator``` is responsible is responsible for converting the XML entities into usable configuration state and setup an instance of the ```TopicPriorityConfigurationService``` interface. This interface only has one concrete implementation, ```TopicPriorityConfigurationServiceImpl```. This service is used for interacting with the configuration, it can provide a list of all TopicPriority instances configured with the function ```getPriorities()```
 
+### Prioritzation
+
+The prioritization of messages is done with the help of a priority queue and the ```PublishComparator``` class. This is used in the class ```ClientQueueMemoryLocalPersistence``` which temporarily stores all incoming messages before sending them to the subscribing clients. The comparator looks up the priority of the given publish messages and compares the priority class and number.
+
+### DiffServ marking
+
+The broker will mark outgoing traffic with the DS value corresponding to the publish message's priority. This use done with Netty's implementation of ```setTrafficClass``` in the ```MQTTMessageEncoder``` class.  
+
 
 ## Client
 
