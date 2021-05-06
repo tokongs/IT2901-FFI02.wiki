@@ -20,3 +20,10 @@ The broker will mark outgoing traffic with the DS value corresponding to the pub
 ## Client
 
 Our MQTT Client library is a modified version of [HiveMQ MQTT Client](https://github.com/hivemq/hivemq-mqtt-client). It has all of the original functionality with some additions. We have among other things changed the ClientBuilder interface to allow for setting topic priories. New java files can be found in the package **com.hivemq.client.extensions**.
+
+## Test application
+
+The test application is a CLI tool written in Kotlin with the use of Clikt. It contains standard MQTT actions such as subscribing to topics and publishing messages. It also contains a way to performance test multiple topics and generate statics based on the tests. 
+
+## CI/CD 
+The CI/CD is setup to check the code of the client and the broker. It will also build Docker images for the broker and the test app. These are published to [docker.io/tokongs/ffi02-broker](docker.io/tokongs/ffi02-broker) and [docker.io/tokongs/ffi02-test-app](docker.io/tokongs/ffi02-test-app) respectively 
