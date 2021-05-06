@@ -26,4 +26,4 @@ Our MQTT Client library is a modified version of [HiveMQ MQTT Client](https://gi
 The test application is a CLI tool written in Kotlin with the use of Clikt. It contains standard MQTT actions such as subscribing to topics and publishing messages. It also contains a way to performance test multiple topics and generate statics based on the tests. 
 
 ## CI/CD 
-The CI/CD is setup to check the code of the client and the broker. It will also build Docker images for the broker and the test app. These are published to DockerHub with the names ```tokongs/ffi02-broker``` and ```tokongs/ffi02-test-app``` respectively 
+The CI/CD is setup to check the code of the client and the broker. It will also build Docker images for the broker and the test app. These are published to DockerHub with the names ```tokongs/ffi02-broker``` and ```tokongs/ffi02-test-app``` respectively. When a new broker image is published the workflow will also run a script on the Azure VM to pull and run the latest version. The machine is accessed with SSH and a Github Secret. If changing the machine the secrets containing the address and access information needs to be updated.
